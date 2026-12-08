@@ -256,9 +256,9 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 42120466}
   m_CullTransparentMesh: 1
---- !u!4 &252956122 stripped
+--- !u!4 &213167004 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 3399788792569901419, guid: 3854602edf41e60419531b9bcccc4e62, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5135585120321516297, guid: 3854602edf41e60419531b9bcccc4e62, type: 3}
   m_PrefabInstance: {fileID: 710440662}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &298720257
@@ -599,11 +599,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5135585120321516297, guid: 3854602edf41e60419531b9bcccc4e62, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 210.30922
+      value: -15.690781
       objectReference: {fileID: 0}
     - target: {fileID: 5135585120321516297, guid: 3854602edf41e60419531b9bcccc4e62, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.9933662
+      value: 9.7
       objectReference: {fileID: 0}
     - target: {fileID: 5135585120321516297, guid: 3854602edf41e60419531b9bcccc4e62, type: 3}
       propertyPath: m_LocalPosition.z
@@ -640,7 +640,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 3399788792569901419, guid: 3854602edf41e60419531b9bcccc4e62, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 5135585120321516297, guid: 3854602edf41e60419531b9bcccc4e62, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1505413884}
     m_AddedComponents: []
@@ -815,11 +815,11 @@ Transform:
   m_GameObject: {fileID: 1505413883}
   serializedVersion: 2
   m_LocalRotation: {x: 0.026549056, y: -0, z: -0, w: 0.99964756}
-  m_LocalPosition: {x: -3.1900942, y: 3.2840102, z: -9.368413}
-  m_LocalScale: {x: 0.9114557, y: 0.47095937, z: 0.47417188}
+  m_LocalPosition: {x: 0, y: 5.2631583, z: -15.7894745}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 252956122}
+  m_Father: {fileID: 213167004}
   m_LocalEulerAnglesHint: {x: 3.043, y: 0, z: 0}
 --- !u!114 &1505413885
 MonoBehaviour:
