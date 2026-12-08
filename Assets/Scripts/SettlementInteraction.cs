@@ -4,18 +4,27 @@ using UnityEngine;
 public class SettlementInteraction : MonoBehaviour
 {
     private TextMeshProUGUI enterText;
+    public bool playerInRange = false;
+    public GameObject settlementUI;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         enterText = GameObject.Find("EnterSettleMentText").GetComponent<TextMeshProUGUI>();
+        enterText.gameObject.SetActive(false);
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player")) { enterText.gameObject.SetActive(true); }
-        
+        if (other.CompareTag("Player")) {print("player entered " + gameObject.name + " range"); enterText.gameObject.SetActive(true); }
+        playerInRange = true;
     }
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player")) { enterText.gameObject.SetActive(false); }
+        if (other.CompareTag("Player")) { print("player exited " + gameObject.name + " range"); enterText.gameObject.SetActive(false); }
+        playerInRange = false;
+    }
+    public void SettlementUIAcitve(bool active)
+    {
+        settlementUI.SetActive(active);
+        Time.timeScale = active ? 0f : 1f;
     }
 }
