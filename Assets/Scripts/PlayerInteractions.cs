@@ -7,6 +7,18 @@ public class PlayerInteractions : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
         if(Keyboard.current.eKey.wasPressedThisFrame)
         {
             if(currentSettlement != null && currentSettlement.playerInRange)
@@ -23,6 +35,7 @@ public class PlayerInteractions : MonoBehaviour
             }
             
         }
+
     }
     private void OnTriggerEnter(Collider other)
     {
