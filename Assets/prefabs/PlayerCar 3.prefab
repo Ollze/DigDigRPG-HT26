@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 8078952610184629582}
   - component: {fileID: 6539454630597281722}
   - component: {fileID: 5238690114044152770}
-  - component: {fileID: 3845317234440344090}
   m_Layer: 0
   m_Name: Body
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -122,18 +121,6 @@ CapsuleCollider:
   m_Height: 11.109307
   m_Direction: 0
   m_Center: {x: -0.21436842, y: 0, z: 0}
---- !u!114 &3845317234440344090
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 528098259670936462}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 128e295a2a4023640aecdfc624b7b15a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractions
 --- !u!1 &673253018448468095
 GameObject:
   m_ObjectHideFlags: 0
@@ -5439,9 +5426,11 @@ GameObject:
   - component: {fileID: 5842088547200922056}
   - component: {fileID: 7329249234724611638}
   - component: {fileID: 3903027053456145945}
+  - component: {fileID: 2764643296090453502}
+  - component: {fileID: 6569762642435169023}
   m_Layer: 0
   m_Name: PlayerCar 3
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5724,6 +5713,39 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2764643296090453502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3634470657599891819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128e295a2a4023640aecdfc624b7b15a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractions
+--- !u!65 &6569762642435169023
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3634470657599891819}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4006793112601625540
 GameObject:
   m_ObjectHideFlags: 0
