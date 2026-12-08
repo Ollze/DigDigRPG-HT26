@@ -19,6 +19,6 @@ public class BrumBilAudio : MonoBehaviour
         {
             Tuta.Play();
         }
-        audioSource.pitch = Mathf.Clamp(rb.linearVelocity.magnitude / 10f, 0.5f, 2f);
+        audioSource.pitch = Mathf.Clamp(rb.linearVelocity.magnitude / 10f, 0.5f, 1.5f);
     }
 }
