@@ -1,9 +1,15 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Car : MonoBehaviour
 {
     public Rigidbody rigid;
+    public bool IsGrounded;
+    public ParticleSystem TrailParticalsRight;
+    public ParticleSystem TrailParticalsLeft;
+
+    public BoxCollider GroundCheck;
 
     public WheelCollider wheel1, wheel2, wheel3, wheel4;
 
@@ -24,6 +30,7 @@ public class Car : MonoBehaviour
     void Start()
     {
         rigid.centerOfMass = centerOfMass;
+        IsGrounded = true;
     }
 
     void Update()
@@ -109,4 +116,30 @@ public class Car : MonoBehaviour
         wheel1.steerAngle = steer;
         wheel2.steerAngle = steer;
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            IsGrounded = true;
+            TrailParticalsRight.Play();
+            TrailParticalsLeft.Play();
+            
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            IsGrounded = false;
+            TrailParticalsRight.Stop();
+            TrailParticalsLeft.Stop();
+        }
+    }
+
+    
+
+
+
 }
