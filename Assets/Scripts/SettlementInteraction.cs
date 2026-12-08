@@ -27,6 +27,6 @@ public class SettlementInteraction : MonoBehaviour
     {
         //settlementUI.SetActive(active);
         deliveryUIScript.QuestFinished();
-        //Time.timeScale = active ? 0f : 1f;
+        Time.timeScale = active ? 0f : 1f;
     }
 }
