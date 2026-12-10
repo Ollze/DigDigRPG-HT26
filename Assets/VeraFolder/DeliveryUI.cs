@@ -1,46 +1,70 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System.Collections;
 
 public class DeliveryUI : MonoBehaviour
 {
     public GameObject dialoguePanel;
     public TextMeshProUGUI dialogueText;
-    public Image characterImage;
+    
     public string deliveryMessage;
     public string questMessage;
+    public float typingSpeed = 0.05f;
+    public float dialogueDuration = 3f;
 
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public UnityEngine.UI.Image[] CharacterImages;
+
     void Start()
     {
-        dialoguePanel.gameObject.SetActive(false);
-
-        TakeQuest();
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-   
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Settlement"))
-        {
-            dialoguePanel.gameObject.SetActive(true);
-            dialogueText.text = deliveryMessage;
-        }
+        dialoguePanel.SetActive(false);
+        //TakeQuest();
     }
 
     public void TakeQuest()
     {
-        dialoguePanel.gameObject.SetActive(true);
-        dialogueText.text = questMessage;
+        dialoguePanel.SetActive(true);
+        StartCoroutine(TypeDialogue(questMessage));
+        StartCoroutine(characterTalking());
     }
 
+    public void QuestFinished()
+    {
+        dialoguePanel.SetActive(true);
+        StartCoroutine(TypeDialogue(deliveryMessage));
+        StartCoroutine(characterTalking());
+    }
+
+    IEnumerator TypeDialogue(string message)
+    {
+        dialogueText.text = "";
+        foreach (char letter in message)
+        {
+            dialogueText.text += letter;
+            yield return new WaitForSecondsRealtime(typingSpeed);
+        }
+
+        yield return new WaitForSecondsRealtime(dialogueDuration);
+        dialoguePanel.SetActive(false);
+    }
+
+    public IEnumerator characterTalking()
+    {
+        float timer = 0f;
+
+        while (timer < dialogueDuration)
+        {
+            CharacterImages[0].enabled = true;
+            CharacterImages[1].enabled = false;
+            yield return new WaitForSecondsRealtime(0.1f);
+            timer += typingSpeed;
+            CharacterImages[0].enabled = false;
+            CharacterImages[1].enabled = true;
+            yield return new WaitForSecondsRealtime(0.2f);
+            timer += typingSpeed;
+        }
+
+        CharacterImages[0].enabled = true;
+        CharacterImages[1].enabled = false;
+    }
 }

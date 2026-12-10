@@ -6,6 +6,7 @@ public class SettlementInteraction : MonoBehaviour
     private TextMeshProUGUI enterText;
     public bool playerInRange = false;
     public GameObject settlementUI;
+    public DeliveryUI deliveryUIScript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -24,7 +25,8 @@ public class SettlementInteraction : MonoBehaviour
     }
     public void SettlementUIAcitve(bool active)
     {
-        settlementUI.SetActive(active);
+        //settlementUI.SetActive(active);
+        deliveryUIScript.QuestFinished();
         Time.timeScale = active ? 0f : 1f;
     }
 }
