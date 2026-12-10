@@ -26,6 +26,7 @@ public class PlayerInteractions : MonoBehaviour
                 print("pressed E on settlement");
                 if (currentSettlement.settlementUI.activeSelf)
                 {
+                    print("Deactivating Settlement UI");
                     currentSettlement.SettlementUIAcitve(false);
                 }
                 else
