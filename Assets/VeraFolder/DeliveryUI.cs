@@ -15,6 +15,8 @@ public class DeliveryUI : MonoBehaviour
 
     public UnityEngine.UI.Image[] CharacterImages;
 
+    private bool isTalking = false;
+
     void Start()
     {
         dialoguePanel.SetActive(false);
@@ -23,48 +25,61 @@ public class DeliveryUI : MonoBehaviour
 
     public void TakeQuest()
     {
-        dialoguePanel.SetActive(true);
-        StartCoroutine(TypeDialogue(questMessage));
-        StartCoroutine(characterTalking());
+        if (!isTalking)
+        {
+            dialoguePanel.SetActive(true);
+            StartCoroutine(TypeDialogue(questMessage));
+            StartCoroutine(characterTalking());
+        }
+        else { Debug.LogWarning("Cant play message since character is already talking"); }
     }
 
     public void QuestFinished()
     {
-        dialoguePanel.SetActive(true);
-        StartCoroutine(TypeDialogue(deliveryMessage));
-        StartCoroutine(characterTalking());
+        if (!isTalking)
+        {
+            dialoguePanel.SetActive(true);
+            StartCoroutine(TypeDialogue(deliveryMessage));
+            StartCoroutine(characterTalking());
+        }
+        else { Debug.LogWarning("Cant play message since character is already talking"); }
+
     }
 
     IEnumerator TypeDialogue(string message)
     {
+        isTalking = true;
         dialogueText.text = "";
         foreach (char letter in message)
         {
             dialogueText.text += letter;
-            yield return new WaitForSeconds(typingSpeed);
+            yield return new WaitForSecondsRealtime(typingSpeed);
         }
 
-        yield return new WaitForSeconds(dialogueDuration);
+        yield return new WaitForSecondsRealtime(dialogueDuration);
         dialoguePanel.SetActive(false);
+        isTalking = false;
     }
 
     public IEnumerator characterTalking()
     {
+        
         float timer = 0f;
 
         while (timer < dialogueDuration)
         {
             CharacterImages[0].enabled = true;
             CharacterImages[1].enabled = false;
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSecondsRealtime(0.1f);
             timer += typingSpeed;
             CharacterImages[0].enabled = false;
             CharacterImages[1].enabled = true;
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSecondsRealtime(0.2f);
             timer += typingSpeed;
         }
 
         CharacterImages[0].enabled = true;
         CharacterImages[1].enabled = false;
+        
     }
 }

@@ -12,6 +12,8 @@ public class SettlementInteraction : MonoBehaviour
     {
         enterText = GameObject.Find("EnterSettleMentText").GetComponent<TextMeshProUGUI>();
         enterText.gameObject.SetActive(false);
+        if(deliveryUIScript == null && GetComponent<DeliveryUI>() != null) { deliveryUIScript = GetComponent<DeliveryUI>(); }
+        else { Debug.LogError(gameObject.name + " Couldn't Find DeleveryUI Script"); }
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -26,7 +28,9 @@ public class SettlementInteraction : MonoBehaviour
     public void SettlementUIAcitve(bool active)
     {
         //settlementUI.SetActive(active);
-        deliveryUIScript.QuestFinished();
-        //Time.timeScale = active ? 0f : 1f;
+        if(deliveryUIScript != null) { deliveryUIScript.QuestFinished(); }
+        else { Debug.LogError("Cant find delivery UI Script on: " + gameObject.name); }
+        
+        Time.timeScale = active ? 0f : 1f;
     }
 }

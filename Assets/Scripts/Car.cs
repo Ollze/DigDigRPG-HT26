@@ -13,9 +13,11 @@ public class Car : MonoBehaviour
 
     public WheelCollider wheel1, wheel2, wheel3, wheel4;
 
-   
-    public float drivespeed = 1500f;
+    public float maxspeed = 20f;
+    public float drivespeed = 500f;
     public float steerspeed = 30f;
+    public float currentSpeed = 0;
+    public bool maxSpeedReached = false;
 
    
     public float brakepower = 3000f;
@@ -35,15 +37,18 @@ public class Car : MonoBehaviour
 
     void Update()
     {
-        horizontalInput = Input.GetAxis("Horizontal");
-        verticalInput = Input.GetAxis("Vertical");
+        currentSpeed = rigid.linearVelocity.magnitude;
+        if (currentSpeed < maxspeed) { maxSpeedReached = false; }
+        else { maxSpeedReached = true; }
 
+            horizontalInput = Input.GetAxis("Horizontal");
+        verticalInput = Input.GetAxis("Vertical"); 
         braking = Input.GetKey(KeyCode.Space);
     }
 
     void FixedUpdate()
     {
-        float motor = verticalInput * drivespeed;
+        float motor = maxSpeedReached ? 0f : verticalInput * drivespeed;
 
         float currentBrake = braking ? brakepower : 0f;
 
