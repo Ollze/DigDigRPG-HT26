@@ -273,7 +273,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &298720258
 RectTransform:
   m_ObjectHideFlags: 0
@@ -844,8 +844,8 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!135 &1138724504
-SphereCollider:
+--- !u!224 &1158307604
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -889,17 +889,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 528098259670936462, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     - target: {fileID: 3634470657599891819, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
       propertyPath: m_Name
       value: PlayerCar 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3634470657599891819, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
-      propertyPath: m_TagString
-      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5135585120321516297, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
       propertyPath: m_LocalPosition.x
@@ -940,10 +932,6 @@ PrefabInstance:
     - target: {fileID: 5135585120321516297, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6569762642435169023, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -11,7 +11,7 @@ public class Car : MonoBehaviour
 
     public BoxCollider GroundCheck;
 
-    public WheelCollider wheel1, wheel2, wheel3, wheel4;
+    public WheelCollider wheel1, wheel2, wheel3, wheel4, midwheel1, midwheel2;
 
     public float maxspeed = 20f;
     public float drivespeed = 500f;
@@ -63,9 +63,10 @@ public class Car : MonoBehaviour
     {
         WheelHit hit;
 
-        float travelLeft = 1f;
-        float travelRight = 1f;
+        float travelLeft = 2f;
+        float travelRight = 2f;
 
+        
         bool groundedLeft = leftWheel.GetGroundHit(out hit);
 
         if (groundedLeft)
@@ -103,11 +104,15 @@ public class Car : MonoBehaviour
         wheel2.motorTorque = motor;
         wheel3.motorTorque = motor;
         wheel4.motorTorque = motor;
+        midwheel1.motorTorque = motor;
+        midwheel2.motorTorque = motor;
 
         wheel1.brakeTorque = brake;
         wheel2.brakeTorque = brake;
         wheel3.brakeTorque = brake;
         wheel4.brakeTorque = brake;
+        midwheel1.brakeTorque = brake;
+        midwheel2.brakeTorque = brake;
     }
 
     void ApplySteering()
