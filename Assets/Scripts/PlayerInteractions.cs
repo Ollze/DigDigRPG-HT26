@@ -45,14 +45,19 @@ public class PlayerInteractions : MonoBehaviour
         {
             currentSettlement = other.GetComponent<SettlementInteraction>();
         }
+        if (other.CompareTag("Supplier"))
+        {
+            currentSettlement = other.GetComponent<Supplier>();
+        }
     }
     private void OnTriggerExit(Collider other)
     {
         print("player out of range from " + other.name);
-        if (other.CompareTag("Settlement"))
+        if (other.CompareTag("Settlement")|| other.CompareTag("Supplier"))
         {
             currentSettlement = null;
         }
+        
     }
     /*
     private void OnCollisionEnter(Collision collision)
