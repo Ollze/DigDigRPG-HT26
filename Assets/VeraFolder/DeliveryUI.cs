@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,12 +11,16 @@ public class DeliveryUI : MonoBehaviour
     
     public string deliveryMessage;
     public string questMessage;
+<<<<<<< Updated upstream
     public float typingSpeed = 0.05f;
     public float dialogueDuration = 3f;
 
     public UnityEngine.UI.Image[] CharacterImages;
 
     private bool isTalking = false;
+=======
+    public float typingSpeed = 0.03f;
+>>>>>>> Stashed changes
 
     void Start()
     {
@@ -34,6 +39,7 @@ public class DeliveryUI : MonoBehaviour
         else { Debug.LogWarning("Cant play message since character is already talking"); }
     }
 
+<<<<<<< Updated upstream
     public void QuestFinished()
     {
         if (!isTalking)
@@ -82,4 +88,11 @@ public class DeliveryUI : MonoBehaviour
         CharacterImages[1].enabled = false;
         
     }
+=======
+    public IEnumerator TypeLine()
+    {
+        yield return new WaitForSeconds(typingSpeed);
+    }
+
+>>>>>>> Stashed changes
 }
