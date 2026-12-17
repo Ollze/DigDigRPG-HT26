@@ -1,3 +1,4 @@
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,19 +6,18 @@ public class PlayerInteractions : MonoBehaviour
 {
     private Base currentBase;
     private Supplier currentSupplier;
+    public bool UIopen;
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && !UIopen)
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            MouseLocked(true);
         }
 
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current.escapeKey.wasPressedThisFrame&& !UIopen)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            MouseLocked(false);
         }
 
         if(Keyboard.current.eKey.wasPressedThisFrame)
@@ -64,6 +64,13 @@ public class PlayerInteractions : MonoBehaviour
             currentSupplier = null;
         }
         
+    }
+    public void MouseLocked(bool locked)
+    {
+
+        Cursor.lockState = locked ? CursorLockMode.Locked: CursorLockMode.None;
+        Cursor.visible = !locked;
+        if(!locked && UIopen) { UIopen = false; }
     }
     /*
     private void OnCollisionEnter(Collision collision)
