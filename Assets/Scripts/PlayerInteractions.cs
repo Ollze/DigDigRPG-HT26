@@ -3,7 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerInteractions : MonoBehaviour
 {
-    private SettlementInteraction currentSettlement;
+    private Base currentBase;
+    private Supplier currentSupplier;
     // Update is called once per frame
     void Update()
     {
@@ -21,18 +22,22 @@ public class PlayerInteractions : MonoBehaviour
 
         if(Keyboard.current.eKey.wasPressedThisFrame)
         {
-            if(currentSettlement != null && currentSettlement.playerInRange)
+            if(currentBase != null && currentBase.playerInRange)
             {
                 print("pressed E on settlement");
-                if (currentSettlement.settlementUI.activeSelf)
+                if (currentBase.settlementUI.activeSelf)
                 {
                     print("Deactivating Settlement UI");
-                    currentSettlement.SettlementUIAcitve(false);
+                    currentBase.SettlementUIAcitve(false);
                 }
                 else
                 {
-                    currentSettlement.SettlementUIAcitve(true);
+                    currentBase.SettlementUIAcitve(true);
                 }
+            }
+            if(currentSupplier != null && currentSupplier.playerInRange)
+            {
+                print("Player Pressed E on " + gameObject.name);
             }
             
         }
@@ -43,11 +48,11 @@ public class PlayerInteractions : MonoBehaviour
         print("player in range of " + other.name);
         if (other.CompareTag("Settlement"))
         {
-            currentSettlement = other.GetComponent<SettlementInteraction>();
+            currentBase = other.GetComponent<Base>();
         }
         if (other.CompareTag("Supplier"))
         {
-            currentSettlement = other.GetComponent<Supplier>();
+            currentSupplier = other.GetComponent<Supplier>();
         }
     }
     private void OnTriggerExit(Collider other)
@@ -55,7 +60,8 @@ public class PlayerInteractions : MonoBehaviour
         print("player out of range from " + other.name);
         if (other.CompareTag("Settlement")|| other.CompareTag("Supplier"))
         {
-            currentSettlement = null;
+            currentBase = null;
+            currentSupplier = null;
         }
         
     }
