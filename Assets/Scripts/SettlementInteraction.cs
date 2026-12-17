@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SettlementInteraction : MonoBehaviour
 {
-    private TextMeshProUGUI enterText;
+    public TextMeshProUGUI enterText;
     public bool playerInRange = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -11,6 +11,7 @@ public class SettlementInteraction : MonoBehaviour
     {
         enterText = GameObject.Find("EnterSettleMentText").GetComponent<TextMeshProUGUI>();
         enterText.gameObject.SetActive(false);
+        if(enterText == null) { Debug.LogError(gameObject.name + " Cant find Enter Text"); }
         
     }
     private void OnTriggerEnter(Collider other)
@@ -18,14 +19,14 @@ public class SettlementInteraction : MonoBehaviour
         if (other.CompareTag("Player")) {
             print("player entered " + gameObject.name + " range"); 
             enterText.gameObject.SetActive(true); }
-        playerInRange = true;
+            playerInRange = true;
     }
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player")) {
             print("player exited " + gameObject.name + " range"); 
             enterText.gameObject.SetActive(false); }
-        playerInRange = false;
+            playerInRange = false;
     }
     
 }

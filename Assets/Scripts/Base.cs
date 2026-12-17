@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class Base : SettlementInteraction
@@ -7,6 +8,8 @@ public class Base : SettlementInteraction
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        enterText = GameObject.Find("EnterSettleMentText").GetComponent<TextMeshProUGUI>();
+        enterText.gameObject.SetActive(false);
         if (deliveryUIScript == null && GetComponent<DeliveryUI>() != null) { deliveryUIScript = GetComponent<DeliveryUI>(); }
         else { Debug.LogError(gameObject.name + " Couldn't Find DeleveryUI Script"); }
     }

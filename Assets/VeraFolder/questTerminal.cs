@@ -24,20 +24,21 @@ public class questTerminal : MonoBehaviour
     {
         if (Keyboard.current.qKey.wasPressedThisFrame && terminalOpen)
         {
-            playerScript.UIopen = false;
+            print("Player pressed Q exiting terminal");
             playerScript.MouseLocked(true);
             terminalPanel.gameObject.SetActive(false);
             terminalOpen = false;
-            
+            playerScript.UIopen = false;
+            return;
         }
 
-        if (Keyboard.current.qKey.isPressed && !terminalOpen)
+        if (Keyboard.current.qKey.wasPressedThisFrame && !terminalOpen)
         {
-            playerScript.UIopen = true;
+            print("Player pressed Q opening terminal");
             playerScript.MouseLocked(false);
             terminalPanel.gameObject.SetActive(true);
             terminalOpen = true;
-            
+            playerScript.UIopen = true;
             return;
         }
 
