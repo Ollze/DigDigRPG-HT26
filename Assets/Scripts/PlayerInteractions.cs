@@ -70,6 +70,7 @@ public class PlayerInteractions : MonoBehaviour
 
         Cursor.lockState = locked ? CursorLockMode.Locked: CursorLockMode.None;
         Cursor.visible = !locked;
+        if(!locked && UIopen) { UIopen = false; }
     }
     /*
     private void OnCollisionEnter(Collision collision)

@@ -25,19 +25,19 @@ public class questTerminal : MonoBehaviour
         if (Keyboard.current.qKey.wasPressedThisFrame && terminalOpen)
         {
             playerScript.UIopen = false;
+            playerScript.MouseLocked(true);
             terminalPanel.gameObject.SetActive(false);
             terminalOpen = false;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            
         }
 
         if (Keyboard.current.qKey.isPressed && !terminalOpen)
         {
             playerScript.UIopen = true;
+            playerScript.MouseLocked(false);
             terminalPanel.gameObject.SetActive(true);
             terminalOpen = true;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            
             return;
         }
 
@@ -54,6 +54,7 @@ public class questTerminal : MonoBehaviour
             terminalPanel.gameObject.SetActive(false);
             terminalOpen = false;
             deliveryScript[0].TakeQuest();
+            playerScript.MouseLocked(true);
         }
     }
 
