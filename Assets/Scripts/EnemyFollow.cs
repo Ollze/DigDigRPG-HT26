@@ -47,7 +47,7 @@ public class FollowPlayer : MonoBehaviour
         lastPosition = rb.position;
     }
 
-    void FixedUpdate()//NPC ska gå mot mig, annars vandra omkring, Startar gå animationen
+    void FixedUpdate()//NPC ska gå mot m    ig, annars vandra omkring, Startar gå animationen
     {
         float movementSpeed = (rb.position - lastPosition).magnitude / Time.fixedDeltaTime;
 
