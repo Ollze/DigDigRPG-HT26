@@ -897,6 +897,33 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5135585120321516297, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
   m_PrefabInstance: {fileID: 1186521076}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1414428292 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9599de392b94b5f459da2b2bc2564ea5, type: 3}
+  m_PrefabInstance: {fileID: 2050080359}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1414428295
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414428292}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3745574312716556029, guid: 9599de392b94b5f459da2b2bc2564ea5, type: 3}
 --- !u!1 &1415448490
 GameObject:
   m_ObjectHideFlags: 0
@@ -1272,6 +1299,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1699810791}
   - component: {fileID: 1699810790}
+  - component: {fileID: 1699810792}
   m_Layer: 0
   m_Name: SpaceElevator
   m_TagString: Untagged
@@ -1317,6 +1345,21 @@ Transform:
   - {fileID: 1080146712}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1699810792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699810789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 608e4c899ab904e47b432274f6bc9fd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Supplier
+  playerInRange: 0
+  settlementUI: {fileID: 0}
+  deliveryUIScript: {fileID: 0}
 --- !u!1 &1787093408
 GameObject:
   m_ObjectHideFlags: 0
@@ -1942,6 +1985,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 9599de392b94b5f459da2b2bc2564ea5, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9599de392b94b5f459da2b2bc2564ea5, type: 3}
       propertyPath: m_Name
       value: SpaceElevator1
@@ -1949,7 +1996,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9599de392b94b5f459da2b2bc2564ea5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1414428295}
   m_SourcePrefab: {fileID: 100100000, guid: 9599de392b94b5f459da2b2bc2564ea5, type: 3}
 --- !u!1 &2125097544
 GameObject:
