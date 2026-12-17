@@ -5,16 +5,17 @@ public class PlayerInteractions : MonoBehaviour
 {
     private Base currentBase;
     private Supplier currentSupplier;
+    public bool UIopen;
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && !UIopen)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
 
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current.escapeKey.wasPressedThisFrame&& !UIopen)
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
