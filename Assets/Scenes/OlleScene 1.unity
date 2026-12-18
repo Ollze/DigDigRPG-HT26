@@ -2848,9 +2848,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1854206299}
   - component: {fileID: 1854206298}
-  - component: {fileID: 1854206300}
   - component: {fileID: 1854206301}
   - component: {fileID: 1854206302}
+  - component: {fileID: 1854206303}
   m_Layer: 0
   m_Name: Settlement
   m_TagString: Settlement
@@ -2895,19 +2895,6 @@ Transform:
   - {fileID: 543450652250887658}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1854206300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1854206297}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41ff2aa5fb6740d47a17148069758a11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  playerInRange: 0
 --- !u!54 &1854206301
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2956,6 +2943,22 @@ MonoBehaviour:
   CharacterImages:
   - {fileID: 481485154}
   - {fileID: 1415448491}
+--- !u!114 &1854206303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854206297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cde243c6ed3342488627374e0c10900, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Base
+  enterText: {fileID: 0}
+  playerInRange: 0
+  settlementUI: {fileID: 298720257}
+  deliveryUIScript: {fileID: 0}
 --- !u!1 &1969461482
 GameObject:
   m_ObjectHideFlags: 0

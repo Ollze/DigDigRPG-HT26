@@ -10,9 +10,13 @@ public class SettlementInteraction : MonoBehaviour
     void Start()
     {
         enterText = GameObject.Find("EnterSettleMentText").GetComponent<TextMeshProUGUI>();
-        enterText.gameObject.SetActive(false);
+        
         if(enterText == null) { Debug.LogError(gameObject.name + " Cant find Enter Text"); }
         
+    }
+    private void Awake()
+    {
+        enterText.gameObject.SetActive(false);
     }
     private void OnTriggerEnter(Collider other)
     {

@@ -9,9 +9,13 @@ public class Base : SettlementInteraction
     void Start()
     {
         enterText = GameObject.Find("EnterSettleMentText").GetComponent<TextMeshProUGUI>();
-        enterText.gameObject.SetActive(false);
+        
         if (deliveryUIScript == null && GetComponent<DeliveryUI>() != null) { deliveryUIScript = GetComponent<DeliveryUI>(); }
         else { Debug.LogError(gameObject.name + " Couldn't Find DeleveryUI Script"); }
+    }
+    private void Awake()
+    {
+        enterText.gameObject.SetActive(false);
     }
 
     public void SettlementUIAcitve(bool active)

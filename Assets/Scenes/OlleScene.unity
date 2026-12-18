@@ -1357,6 +1357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 608e4c899ab904e47b432274f6bc9fd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Supplier
+  enterText: {fileID: 0}
   playerInRange: 0
 --- !u!1 &1787093408
 GameObject:
@@ -1692,6 +1693,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cde243c6ed3342488627374e0c10900, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  enterText: {fileID: 0}
   playerInRange: 0
   settlementUI: {fileID: 0}
   deliveryUIScript: {fileID: 0}
@@ -2563,9 +2565,9 @@ SceneRoots:
   m_Roots:
   - {fileID: 410087041}
   - {fileID: 832575519}
-  - {fileID: 1063392698}
   - {fileID: 1514159357}
   - {fileID: 1851149132}
+  - {fileID: 1063392698}
   - {fileID: 7032160295732470689}
   - {fileID: 1854206299}
   - {fileID: 1186521076}
