@@ -932,6 +932,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1300101224450301705, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.25
+      objectReference: {fileID: 0}
     - target: {fileID: 3634470657599891819, guid: 08a837c8f507b8c46a05592112b43594, type: 3}
       propertyPath: m_Name
       value: PlayerCar 3
